@@ -1,0 +1,86 @@
+# Family Survey & PCA Web App - Project Context
+
+## Goal & Vision
+Build a fast, mobile-friendly, single-page web application for a one-time family survey (9 respondents, ~100 questions). The survey is designed to collect fun, structured data—mostly **ordinal rankings**, **1D/2D color choices**, and **spectrum sliders**—so we can later run **Principal Component Analysis (PCA)**, Spearman rank correlations, and clustering on the exported CSV to see how everyone's perceptions and tastes align (and spot outliers).
+
+Respondents:
+- Katarina
+- Felix
+- Andy
+- Renea
+- Seth
+- Elizabeth
+- Jonathan
+- Zariah
+- Ania
+
+## Key Requirements
+- **Zero-lag UX:** All questions load in memory from a single JSON config (`src/data/questions.json`). Transitions between questions must be instantaneous—no page reloads or loading spinners. Preload images for the next 2–3 questions in the background, if needed.
+- **Mobile & Desktop Touch/Mouse Friendly:** Must work smoothly with both mouse drag and finger touch drag on smartphones without conflicting with page scrolling.
+- **Auto-Save Progress:** Persist `answers` and `currentQuestionIndex` to `localStorage` on every change so users can close their browser and resume exactly where they left off.
+- **Personalized Links:** Support a URL query parameter (e.g., `?user=felix`) to identify the respondent without requiring logins or accounts. Use this ID to tag the final submission.
+- **Zero-Cost Hosting & Data Collection:**
+  - Single GitHub repository deployed via **GitHub Pages**.
+  - Final **Submit** sends the entire payload via `fetch()` POST (`Content-Type: text/plain` to avoid CORS preflight issues) to a **Google Apps Script** Web App URL, which appends a row to a Google Sheet for easy CSV export.
+
+## Tech Stack
+- **Frontend:** Vite + React + TypeScript
+- **Drag-and-Drop:** `@dnd-kit/core` + `@dnd-kit/sortable` (pointer + touch sensors)
+- **Color Wheel:** HTML5 `<canvas>` or lightweight library (`iro.js`)
+- **Styling:** Clean, minimal, responsive CSS (Tailwind CSS is fine if preferred)
+- **Hosting Config:** `vite.config.ts` must configure `base` appropriately for GitHub Pages and reference static media in `public/assets/` using `import.meta.env.BASE_URL`.
+
+## Supported Question Types (`src/data/questions.json`)
+All questions should be driven by a single declarative JSON schema so adding/editing 100 questions is trivial:
+
+1. **`drag_rank_images`**
+   - Displays a small set of clean, compact image cards (e.g., 5–10 items).
+   - User drags to rank ordinally (1st to Nth).
+   - Output: Ordered array of item IDs (e.g., `["guy_3", "guy_1", "guy_5", "guy_2", "guy_4"]`).
+
+2. **`drag_rank_audio`**
+   - Displays draggable cards representing short `.mp3` clips.
+   - Each card has a distinct **Play/Pause button** (separate from the drag handle so tapping play never triggers a drag).
+   - Only one audio clip plays at a time.
+   - Output: Ordered array of item IDs.
+
+3. **`spectrum_slider`**
+   - 1D slider between two labeled poles (e.g., "Sporty" ↔ "Academic").
+   - Can optionally support placing multiple family members on the same axis or one target per question.
+   - Output: Numeric value (e.g., `0` to `100` or standardized scale).
+
+4. **`gradient_slider`**
+   - 1D `<input type="range">` styled with a continuous CSS `linear-gradient` between two colors/labels.
+   - Output: Numeric position (`0`–`100`) and/or interpolated Hex color.
+
+5. **`color_wheel`**
+   - 2D interactive color wheel / picker.
+   - Output: Hex string and/or `{ h, s, l }` / `{ r, g, b }` values.
+
+## Proposed Folder Structure
+```text
+family-survey/
+├── CLAUDE.md
+├── index.html
+├── package.json
+├── vite.config.ts
+├── public/
+│   └── assets/
+│       ├── images/
+│       └── audio/
+├── src/
+│   ├── data/
+│   │   └── questions.json
+│   ├── components/
+│   │   ├── DragRankImages.tsx
+│   │   ├── DragRankAudio.tsx
+│   │   ├── SpectrumSlider.tsx
+│   │   ├── GradientSlider.tsx
+│   │   └── ColorWheel.tsx
+│   ├── utils/
+│   │   ├── storage.ts        # localStorage load/save
+│   │   └── submit.ts         # Google Apps Script POST
+│   └── App.tsx
+└── .github/
+    └── workflows/
+        └── deploy.yml        # GitHub Pages auto-deploy
