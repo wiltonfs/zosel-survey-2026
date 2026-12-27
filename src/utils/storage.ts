@@ -8,7 +8,9 @@ export type Progress = {
   /** Sections whose end-of-section save still has to reach the server. */
   unsent?: boolean
 }
-const key = (user: string) => `zosel26:${user}`
+/** Raise the number to restart the quiz on every phone. Answers already in the Google Sheet stay there. */
+const ROUND = 2
+const key = (user: string) => `zosel26:${ROUND}:${user}`
 export const fresh = (): Progress => ({ answers: {}, index: 0, started: false })
 
 export function load(user: string): Progress {

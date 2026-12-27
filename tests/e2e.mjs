@@ -29,7 +29,7 @@ async function open(user, opts) {
   await page.goto(`${srv.url}/?user=${user}`)
   return page
 }
-const saved = (page, user) => page.evaluate((u) => JSON.parse(localStorage.getItem(`zosel26:${u}`)), user)
+const saved = (page, user) => page.evaluate((u) => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('zosel26:') && k.endsWith(`:${u}`)))), user)
 const pick = (xs) => xs[Math.floor(Math.random() * xs.length)]
 
 /** Answer whatever question is on screen, through the interface only. */
