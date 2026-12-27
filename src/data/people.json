@@ -1,0 +1,11 @@
+[
+  { "id": "katarina", "name": "Katarina", "color": "#E4572E" },
+  { "id": "felix", "name": "Felix", "color": "#17794F" },
+  { "id": "andy", "name": "Andy", "color": "#2456C9" },
+  { "id": "renea", "name": "Renea", "color": "#B0357A" },
+  { "id": "seth", "name": "Seth", "color": "#6B4DE0" },
+  { "id": "elizabeth", "name": "Elizabeth", "color": "#9A6400" },
+  { "id": "jonathan", "name": "Jonathan", "color": "#0B7A8C" },
+  { "id": "zariah", "name": "Zariah", "color": "#C22F4E" },
+  { "id": "ania", "name": "Ania", "color": "#4A5A78" }
+]

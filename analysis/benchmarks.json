@@ -1,0 +1,85 @@
+{
+ "_note": "Published averages the family is compared with. Higher = more liked / nicer / happier. Never shipped to respondents.",
+ "ranks": {
+  "chocolate": {
+   "source": "FiveThirtyEight candy power ranking (win %)",
+   "values": {
+    "reeses-cups": 84.18,
+    "twix": 81.64,
+    "kit-kat": 76.77,
+    "snickers": 76.67,
+    "mandms": 66.57,
+    "almond-joy": 50.35
+   }
+  },
+  "fruity": {
+   "source": "FiveThirtyEight candy power ranking (win %)",
+   "values": {
+    "skittles": 63.09,
+    "starburst": 67.04,
+    "sour-patch-kids": 59.86,
+    "gummy-bears": 57.12,
+    "swedish-fish": 54.86,
+    "nerds": 55.35
+   }
+  },
+  "chords": {
+   "source": "Bowling, Purves & Gill 2018 (1-4)",
+   "values": {
+    "major": 3.8,
+    "minor": 3.4,
+    "sus4": 3.133,
+    "augmented": 1.933,
+    "viennese": 1.8
+   }
+  },
+  "jazz-chords": {
+   "source": "Bowling, Purves & Gill 2018 (1-4)",
+   "values": {
+    "add9": 3.533,
+    "maj7": 3.3,
+    "min7": 3.067,
+    "dom7": 2.533,
+    "dim7": 1.733
+   }
+  },
+  "intervals": {
+   "source": "Bowling, Purves & Gill 2018 (1-4)",
+   "values": {
+    "octave": 3.893,
+    "fifth": 3.447,
+    "major-third": 3.173,
+    "tritone": 1.953,
+    "minor-second": 1.317
+   }
+  },
+  "tune-mood": {
+   "source": "Temperley & Tan 2013, order as summarized in later papers; Lydian and Mixolydian tied",
+   "values": {
+    "ionian": 6,
+    "lydian": 4.5,
+    "mixolydian": 4.5,
+    "dorian": 3,
+    "aeolian": 2,
+    "phrygian": 1
+   }
+  }
+ },
+ "tipi": {
+  "source": "Gosling, Rentfrow & Swann 2003 norms (about 1,800 people)",
+  "mean": {
+   "Extraversion": 4.44,
+   "Agreeableness": 5.23,
+   "Conscientiousness": 5.4,
+   "Emotional stability": 4.83,
+   "Openness": 5.38
+  },
+  "sd": {
+   "Extraversion": 1.45,
+   "Agreeableness": 1.11,
+   "Conscientiousness": 1.32,
+   "Emotional stability": 1.42,
+   "Openness": 1.07
+  }
+ }
+}

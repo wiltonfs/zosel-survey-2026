@@ -1,0 +1,11 @@
+node_modules/
+/dist/
+.env*
+
+# Answers: never commit
+/data/
+/analysis/out/
+
+tests/out/
+__pycache__/
+*.log

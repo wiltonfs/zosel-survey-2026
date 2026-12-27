@@ -1,0 +1,284 @@
+{
+  "welcome": {
+    "intro": [
+      "Hello Zosel-er! This is meant to be a fun, random, multi-topic survey. There are no right or wrong answers. We’re collecting various opinions to see what funny patterns turn up.",
+      "Take each question seriously, but not too seriously. Go with your gut unless it says otherwise."
+    ],
+    "signoff": "Love, Felix & Katarina",
+    "tips": [
+      "It takes 40 to 50 minutes. It saves as you go, so split it up however you like. Just stick to the same device and browser.",
+      "Have headphones ready for the sound section.",
+      "Colors matter: turn off Night Shift, dark filters etc."
+    ],
+    "data": "Your responses are saved under your name and run through an automatic analysis pipeline that turns it into charts. For the section on other family members, we'll only see averages, not who put whom where. The one exception is where you put yourself, which we’ll compare with the family’s average.",
+    "badge": "The group sees averages, not who put whom where. The one exception is where you put yourself."
+  },
+  "sections": [
+    {
+      "id": "snacks", "name": "Snack Bar", "icon": "🍿", "color": "#FFB627",
+      "intro": "An easy warm-up.",
+      "questions": [
+        { "id": "skittles", "type": "rank", "title": "Rank the Skittles", "hint": "By taste.", "names": true, "shape": "round",
+          "swatches": { "red": "#D8162F", "orange": "#F4731C", "yellow": "#F6CF1B", "green": "#3FA535", "purple": "#5B2572" } },
+        { "id": "chocolate", "type": "rank", "title": "Rank the chocolate", "hint": "", "media": "candy",
+          "items": ["Reese’s Cups", "Twix", "Kit Kat", "Snickers", "M&M’s", "Almond Joy"] },
+        { "id": "toast", "type": "gradient", "mode": "toast", "title": "How do you like your toast?", "left": "Barely toasted", "right": "Burnt",
+          "stops": [[42, 75, 92], [36, 65, 72], [30, 60, 48], [22, 55, 26], [15, 30, 9]] },
+        { "id": "fruity", "type": "rank", "title": "Rank this fruity candy", "media": "candy",
+          "items": ["Skittles", "Starburst", "Sour Patch Kids", "Gummy Bears", "Swedish Fish", "Nerds"] },
+        { "id": "ice-cream", "type": "rank", "title": "Rank these ice creams",
+          "items": ["Mint chocolate chip", "Cookie dough", "Pistachio", "Strawberry", "Salted caramel", "Lemon sorbet"] },
+        { "id": "pizza", "type": "rank", "title": "Pizza topping ranking", "hint": "Imagine each one as the main topping.", "ends": ["Best", "Worst"],
+          "items": ["Pepperoni", "Mushrooms", "Pineapple", "Olives", "Hot honey", "Anchovies"] },
+        { "id": "banana", "type": "gradient", "mode": "banana", "title": "When do you eat the banana?", "left": "Greener", "right": "Browner",
+          "stops": [[88, 55, 40], [66, 68, 48], [51, 95, 55], [45, 85, 50], [32, 60, 34], [22, 40, 14]] },
+        { "id": "cuisines", "type": "rank", "title": "Which cuisine could you eat for a whole year?", "ends": ["Best", "Worst"],
+          "items": ["Italian", "Mexican", "Japanese", "Indian", "Polish", "Thai"] },
+        { "id": "breakfast", "type": "rank", "title": "Best way to start a Saturday",
+          "items": ["Pancakes", "Eggs and bacon", "Yogurt and granola", "Fruit", "Just coffee", "Croissant"] },
+        { "id": "potato", "type": "rank", "title": "Rank these potato dishes", "hint": "",
+          "items": ["French fries", "Mashed potatoes", "Roast potatoes", "Hash browns", "Potato chips", "Pierogi"] },
+        { "id": "movie-snacks", "type": "rank", "title": "Rank these movie theater snacks",
+          "items": ["Salty popcorn", "Sweet popcorn", "Nachos and cheese", "Sour candy", "Chocolate", "A full burrito"] },
+        { "id": "spice", "type": "slider", "title": "How do you like your food?",
+          "rows": [
+            { "id": "spicy", "label": "Spice", "left": "Mild", "right": "Very spicy" },
+            { "id": "sweet-salty", "label": "Late-night craving", "left": "Sweet", "right": "Salty" },
+            { "id": "adventurous-eater", "label": "Unknown dish on the menu", "left": "Stick to the usual", "right": "Order it" }
+          ] }
+      ]
+    },
+    {
+      "id": "color", "name": "Color Lab", "icon": "🎨", "color": "#DADADA",
+      "intro": "Turn your brightness up and any color filters off.",
+      "questions": [
+        { "id": "pastels", "type": "rank", "title": "Rank these pastels", "hint": "Just which ones are nicest to look at.",
+          "swatches": { "peach": "#FFD1B3", "mint": "#BFEBD2", "lilac": "#D9C8F2", "butter": "#FBF0B0", "powder-blue": "#BFDDF2", "rose": "#F7C3D0" } },
+        { "id": "green-blue", "type": "gradient", "mode": "boundary", "title": "Where does green become blue?", "hint": "Put the line exactly where it changes for you.", "left": "Green", "right": "Blue",
+          "stops": [[140, 75, 42], [220, 75, 50]] },
+        { "id": "neons", "type": "rank", "title": "Rank these bright colors",
+          "swatches": { "hot-pink": "#FF1F8F", "electric-lime": "#C6FF00", "cyan": "#00F0FF", "blaze-orange": "#FF5A00", "ultraviolet": "#8A00FF", "acid-yellow": "#FFF200" } },
+        { "id": "paint-family", "type": "assign", "about": "family", "title": "What color is each person?", "hint": "Go with your gut. You can use a color twice.", "targets": "people",
+          "palette": ["#C8102E", "#FF6B4A", "#FF9F1C", "#FFD23F", "#F4E9CD", "#F9B4C6", "#E0368C", "#8E2A5B", "#B388EB", "#5B2A86", "#27348B", "#2F6FED", "#7CC6FE", "#14B8A6", "#0B5563", "#2E8B57", "#A7D129", "#6B7A2A", "#A0522D", "#5C3A21", "#D9A066", "#9AA5B1", "#3D4451", "#FFFFFF"] },
+        { "id": "red-orange", "type": "gradient", "mode": "boundary", "title": "Where does red become orange?", "left": "Red", "right": "Orange",
+          "stops": [[0, 85, 48], [38, 95, 50]] },
+        { "id": "earth", "type": "rank", "title": "Rank these earth tones",
+          "swatches": { "terracotta": "#C2623F", "sage": "#9CAB84", "ochre": "#CC8B2C", "clay-pink": "#C99A8B", "olive": "#6B6B2E", "sand": "#D9C3A0" } },
+        { "id": "bedroom", "type": "rank", "title": "Which color would you paint your bedroom?",
+          "swatches": { "warm-white": "#F2EBDD", "forest": "#2F4F3E", "dusty-blue": "#8FA9BF", "blush": "#E8C4BC", "charcoal": "#3A3D42", "mustard": "#D6A436" } },
+        { "id": "pink-purple", "type": "gradient", "mode": "boundary", "title": "Where does pink become purple?", "left": "Pink", "right": "Purple",
+          "stops": [[340, 78, 70], [272, 60, 52]] },
+        { "id": "darks", "type": "rank", "title": "Rank these dark colors", "hint": "None of them is black.",
+          "swatches": { "midnight": "#14213D", "oxblood": "#4A0E17", "bottle-green": "#0B3B2E", "aubergine": "#34153B", "espresso": "#38241A", "deep-teal": "#0D3B47" } },
+        { "id": "car-color", "type": "rank", "title": "What color car would you want?",
+          "swatches": { "racing-red": "#C4161C", "white": "#F4F5F5", "british-green": "#114232", "sky-blue": "#6FB1DB", "matte-black": "#25262A", "sunshine": "#F7C600" } },
+        { "id": "yellow-green", "type": "gradient", "mode": "boundary", "title": "Where does yellow become green?", "left": "Yellow", "right": "Green",
+          "stops": [[52, 95, 50], [115, 65, 42]] },
+        { "id": "combos", "type": "rank", "title": "Rank these color combos", "hint": "As a set.",
+          "palettes": {
+            "retro": ["#F25F4C", "#FFB84C", "#F7E3AF", "#157A6E"], "seaside": ["#0A4D68", "#2FA4B5", "#BFE8E2", "#FFF6E0"],
+            "candy": ["#FF6FB5", "#B57BFF", "#6FD3FF", "#FFF07C"], "autumn": ["#5A2A1B", "#A8491F", "#DB9A34", "#6C7033"],
+            "mono": ["#111318", "#565B66", "#A9AEB8", "#EDEEF1"], "jewel": ["#16325C", "#8A1C4A", "#0F7A5A", "#D9A441"]
+          } },
+        { "id": "blue-purple", "type": "gradient", "mode": "boundary", "title": "Where does blue become purple?", "left": "Blue", "right": "Purple",
+          "stops": [[212, 80, 50], [288, 65, 45]] },
+        { "id": "calm", "type": "rank", "title": "Which color feels calmest?", "ends": ["Calmest", "Least calm"],
+          "swatches": { "sea-glass": "#A8D5C5", "lavender": "#B9A7D9", "deep-navy": "#1D2F55", "oat": "#E4D8C2", "moss": "#5F7347", "sunset-coral": "#F58F7C" } },
+        { "id": "green-blue-dark", "type": "gradient", "mode": "boundary", "title": "Green and blue again, but darker", "hint": "Where’s the line this time?", "left": "Green", "right": "Blue",
+          "stops": [[145, 70, 22], [222, 70, 28]] },
+        { "id": "signature", "type": "wheel", "title": "Pick your signature color", "hint": "The color that feels most like you." }
+      ]
+    },
+    {
+      "id": "family", "name": "The Family", "icon": "👪", "color": "#FF8A73",
+      "intro": "These questions are about the family. Include yourself.",
+      "questions": [
+        { "id": "silly", "type": "rank", "about": "family", "title": "Who’s the silliest?", "items": "people", "ends": ["Silliest", "Most serious"] },
+        { "id": "competitive", "type": "rank", "about": "family", "title": "Who’s the most competitive?", "hint": "Think board games.", "items": "people", "ends": ["Most competitive", "Most easygoing"] },
+        { "id": "map-plans", "type": "map", "about": "family", "title": "Map the family: plans and places", "x": ["Planner", "Improviser"], "y": ["Homebody", "Globetrotter"] },
+        { "id": "creative", "type": "rank", "about": "family", "title": "Who’s the most creative?", "items": "people", "ends": ["Most creative", "Most practical"] },
+        { "id": "sporty", "type": "rank", "about": "family", "title": "Who’s the sportiest?", "items": "people", "ends": ["Sportiest", "Least sporty"] },
+        { "id": "stage-presence", "type": "rank", "about": "family", "title": "Who has the most stage presence?", "hint": "Presenting at work, theater, playing music, giving a toast.", "items": "people", "ends": ["Most stage presence", "Least stage presence"] },
+        { "id": "likely", "type": "rapid", "about": "family", "title": "Who’s most likely to…", "hint": "Go with the first name that comes to mind.", "options": "people",
+          "prompts": ["Survive a zombie apocalypse", "Befriend a raccoon", "Go viral", "Be late", "Win a reality show", "Eat the last slice", "Cry at a commercial", "Get lost", "Talk to strangers on a train", "Secretly be a spy"] },
+        { "id": "fashionable", "type": "rank", "about": "family", "title": "Who’s the most fashionable?", "items": "people", "ends": ["Most fashionable", "Dresses for comfort"] },
+        { "id": "adventurous", "type": "rank", "about": "family", "title": "Who’s the most adventurous?", "items": "people", "ends": ["Most adventurous", "Most cautious"] },
+        { "id": "map-energy", "type": "map", "about": "family", "title": "Map the family: temperament and volume", "x": ["Head", "Heart"], "y": ["Quiet", "Loud"] },
+        { "id": "sentimental", "type": "rank", "about": "family", "title": "Who’s the most sentimental?", "items": "people", "ends": ["Most sentimental", "Least sentimental"] },
+        { "id": "spunky", "type": "rank", "about": "family", "title": "Who’s the spunkiest?", "hint": "Lively, bold and a little sassy.", "items": "people", "ends": ["Spunkiest", "Most mellow"] },
+        { "id": "calm-crisis", "type": "rank", "about": "family", "title": "Who’s calmest in a crisis?", "items": "people", "ends": ["Calmest", "Least calm"] },
+        { "id": "facts", "type": "rank", "about": "family", "title": "Who knows the most random facts?", "items": "people", "ends": ["Knows the most", "Knows the fewest"] },
+        { "id": "map-days", "type": "map", "about": "family", "title": "Map the family: hours and money", "x": ["Early bird", "Night owl"], "y": ["Saver", "Spender"] },
+        { "id": "organized", "type": "rank", "about": "family", "title": "Who’s the most organized?", "items": "people", "ends": ["Most organized", "Least organized"] }
+      ]
+    },
+    {
+      "id": "sound", "name": "Sound Check", "icon": "🎧", "color": "#8FB8FF",
+      "intro": "Headphones on, wired if you have them. Start at half volume.",
+      "questions": [
+        { "id": "gear", "type": "choice", "title": "Set your volume", "hint": "Play the tune and set it to a comfortable level. Then leave it alone. What are you listening on?", "audio": "audio/test.mp3",
+          "options": ["Wired headphones", "Bluetooth headphones", "Phone or laptop speaker"] },
+        { "id": "chords", "type": "rank", "title": "Which chord sounds nicest?", "hint": "Treat each one on its own.", "sounds": "chords", "blind": true, "ends": ["Nicest", "Harshest"], "items": ["major", "minor", "sus4", "augmented", "viennese"] },
+        { "id": "beats", "type": "rank", "title": "Which beat makes you want to move?", "sounds": "beats", "blind": true, "ends": ["Makes me move most", "Makes me move least"], "items": ["four-square", "backbeat", "funk", "clave", "tangled"] },
+        { "id": "up-down", "type": "rapid", "title": "Two notes: going up or down?", "hint": "People hear these differently. There’s no right answer.", "sounds": "tritone",
+          "options": ["Up", "Down"], "prompts": [{ "id": "c", "label": "Pair 1" }, { "id": "ds", "label": "Pair 2" }, { "id": "fs", "label": "Pair 3" }, { "id": "a", "label": "Pair 4" }, { "id": "e", "label": "Pair 5" }, { "id": "as", "label": "Pair 6" }] },
+        { "id": "tune-mood", "type": "rank", "title": "Same tune, six moods", "hint": "Rank them from happiest to gloomiest.", "sounds": "modes", "blind": true, "ends": ["Happiest", "Gloomiest"], "items": ["ionian", "lydian", "mixolydian", "dorian", "aeolian", "phrygian"] },
+        { "id": "annoying", "type": "rank", "title": "Which is the most annoying?", "sounds": "annoying", "blind": true, "ends": ["Most annoying", "Least annoying"], "items": ["alarm-clock", "mosquito", "feedback", "scrape", "buzzer"] },
+        { "id": "intervals", "type": "rank", "title": "Two notes at once", "hint": "Which pair sounds nicest?", "sounds": "dyads", "blind": true, "ends": ["Nicest", "Harshest"], "items": ["octave", "fifth", "major-third", "tritone", "minor-second"] },
+        { "id": "sound-color", "type": "assign", "title": "What color is this sound?", "hint": "Tap play, then pick whatever feels right.", "sounds": "synesthesia", "blind": true,
+          "targets": ["low-hum", "bright-bell", "mid-reed", "deep-drum", "high-whistle"],
+          "palette": ["#C8102E", "#FF7A2F", "#FFD23F", "#F9B4C6", "#E0368C", "#5B2A86", "#27348B", "#2F8FED", "#9ADCF7", "#14A38B", "#A7D129", "#2E6B3E", "#6B4226", "#9AA5B1", "#24262D", "#FFFFFF"] },
+        { "id": "timbre", "type": "rank", "title": "Which instrument sounds best?", "sounds": "timbre", "blind": true, "items": ["flute", "clarinet", "harp", "bell", "synth"] },
+        { "id": "single-notes", "type": "rank", "title": "Just one note", "hint": "Which is the nicest to hear?", "sounds": "notes", "blind": true, "ends": ["Nicest", "Least pleasant"], "items": ["c3", "c4", "c5", "c6", "c7"] },
+        { "id": "chimes", "type": "rank", "title": "Which would you pick as your notification sound?", "hint": "Imagine hearing it many times a day.", "sounds": "chimes", "blind": true, "items": ["two-tone", "bubble", "marimba", "sparkle", "gong"] },
+        { "id": "jazz-chords", "type": "rank", "title": "Which of these chords sounds nicest?", "sounds": "chords", "blind": true, "ends": ["Nicest", "Harshest"], "items": ["add9", "maj7", "min7", "dom7", "dim7"] },
+        { "id": "tempo", "type": "rank", "title": "Same beat, different speeds", "hint": "Which speed feels best?", "sounds": "tempo", "blind": true, "ends": ["Best", "Worst"], "items": ["bpm-75", "bpm-95", "bpm-115", "bpm-135", "bpm-165"] },
+        { "id": "highest-pitch", "type": "rapid", "title": "How high can you hear?", "hint": "Don’t turn the volume up. Some of these you won’t hear, and at least one is a trick.", "sounds": "pitch", "ext": "wav",
+          "options": ["I hear it", "Nothing"], "prompts": [{ "id": "k10", "label": "Tone 1" }, { "id": "k14", "label": "Tone 2" }, { "id": "k8", "label": "Tone 3" }, { "id": "silent", "label": "Tone 4" }, { "id": "k16", "label": "Tone 5" }, { "id": "k12", "label": "Tone 6" }, { "id": "k17", "label": "Tone 7" }, { "id": "k13", "label": "Tone 8" }, { "id": "k15", "label": "Tone 9" }, { "id": "k18", "label": "Tone 10" }] }
+      ]
+    },
+    {
+      "id": "places", "name": "Places & Adventures", "icon": "🧭", "color": "#5CCFA0",
+      "intro": "Assume money and time off aren’t an issue.",
+      "questions": [
+        { "id": "cities-a", "type": "rank", "title": "Where would you live?", "hint": "For one year, with rent paid.", "ends": ["First pick", "Last pick"], "items": ["New York", "Seattle", "Austin", "New Orleans", "San Diego", "Chicago"] },
+        { "id": "countries-a", "type": "rank", "title": "Free plane ticket. Where to?", "ends": ["First pick", "Last pick"], "items": ["Thailand", "Iceland", "Egypt", "Brazil", "New Zealand", "Greece"] },
+        { "id": "landscapes", "type": "rank", "title": "Where do you want to wake up?", "media": "landscapes", "shape": "wide", "items": ["Mountain lake", "Tropical beach", "Red desert", "Misty forest", "Rolling hills", "Northern lights"] },
+        { "id": "languages", "type": "rank", "title": "Which language would you want to speak fluently?", "hint": "Pretend you don’t speak any of them yet.", "items": ["Portuguese", "Japanese", "German", "Hindi", "Arabic", "Swahili"] },
+        { "id": "sports-play", "type": "rank", "title": "Which would you rather play?", "hint": "Assume everyone is competent, including you.", "items": ["Tennis", "Soccer", "Volleyball", "Rock climbing", "Basketball", "Curling"] },
+        { "id": "houses", "type": "rank", "title": "Which house would you live in?", "media": "houses", "shape": "wide", "items": ["Log cabin", "Glass house", "Victorian", "Thatched cottage", "Castle", "Beach hut"] },
+        { "id": "countries-b", "type": "rank", "title": "Another free ticket. Where to?", "ends": ["First pick", "Last pick"], "items": ["Mongolia", "Austria", "Panama", "Vietnam", "Norway", "Madagascar"] },
+        { "id": "instruments", "type": "rank", "title": "Which instrument would you want to play well?", "hint": "If you know one, assume you were starting over again.", "items": ["Piano", "Electric guitar", "Cello", "Drums", "Saxophone", "Accordion"] },
+        { "id": "cities-b", "type": "rank", "title": "Which smaller city would you live in?", "ends": ["First pick", "Last pick"], "items": ["Santa Fe | New Mexico", "Savannah | Georgia", "Anchorage | Alaska", "Portland | Maine", "Honolulu | Hawaii", "Boulder | Colorado"] },
+        { "id": "eras", "type": "rank", "title": "Which time would you visit for a week?", "hint": "Assume you’re safe and you speak the language.", "items": ["Ancient Rome", "Viking Norway", "Renaissance Florence", "1920s Paris", "Woodstock, 1969", "The dinosaurs"] },
+        { "id": "sports-watch", "type": "rank", "title": "Front-row tickets to…", "items": ["World Cup final", "Hamilton on Broadway", "Super Bowl", "Wimbledon final", "Olympic figure skating", "Formula 1 race"] },
+        { "id": "countries-live", "type": "rank", "title": "You have to move abroad for five years", "ends": ["First pick", "Last pick"], "items": ["Italy", "Argentina", "Australia", "Czechia", "South Korea", "Morocco"] },
+        { "id": "skills", "type": "rank", "title": "Free lessons in…", "items": ["Pottery", "Flying a plane", "Sword fighting", "Baking bread", "Salsa dancing", "Music composition"] }
+      ]
+    },
+    {
+      "id": "faces", "name": "Faces", "icon": "🙂", "color": "#E2DFDA",
+      "intro": "First impressions only. The strangers here agreed to have their photos used in face studies.",
+      "questions": [
+        { "id": "face-wf", "type": "rank", "title": "Rank these faces by attractiveness", "hint": "Go with your gut.", "faces": "rank-wf", "ends": ["Most attractive", "Least"] },
+        { "id": "face-bm", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-bm", "ends": ["Most attractive", "Least"] },
+        { "id": "celeb-men", "type": "rank", "title": "Which of these men is most handsome?", "hint": "Judge by looks only, not their work.", "media": "celebs", "shape": "face", "ends": ["Most handsome", "Least"],
+          "items": ["Ryan Gosling", "Timothée Chalamet", "Chris Hemsworth", "Cillian Murphy", "Harry Styles", "Brad Pitt"] },
+        { "id": "face-ef", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-ef", "ends": ["Most attractive", "Least"] },
+        { "id": "trust", "type": "rank", "title": "Who would you trust with your house keys?", "hint": "Go with your first impression.", "faces": "trust", "ends": ["Most trustworthy", "Least"] },
+        { "id": "face-am", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-am", "ends": ["Most attractive", "Least"] },
+        { "id": "rate-f", "type": "rate", "title": "Score each face from 1 to 7", "hint": "4 is average.", "faces": "rate-f", "low": "much less attractive than average", "high": "much more" },
+        { "id": "face-bf", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-bf", "ends": ["Most attractive", "Least"] },
+        { "id": "celeb-women", "type": "rank", "title": "Which of these women is most beautiful?", "hint": "Judge by looks only, not their work.", "media": "celebs", "shape": "face", "ends": ["Most beautiful", "Least"],
+          "items": ["Zendaya", "Lupita Nyong’o", "Beyoncé", "Halle Berry", "Rihanna", "Viola Davis"] },
+        { "id": "face-wm", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-wm", "ends": ["Most attractive", "Least"] },
+        { "id": "charge", "type": "rank", "title": "Who would take charge if something went wrong?", "faces": "charge", "ends": ["Most likely", "Least likely"] },
+        { "id": "face-em", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-em", "ends": ["Most attractive", "Least"] },
+        { "id": "rate-m", "type": "rate", "title": "Score these from 1 to 7", "hint": "4 is average.", "faces": "rate-m", "low": "much less attractive than average", "high": "much more" },
+        { "id": "face-af", "type": "rank", "title": "Rank these faces by attractiveness", "faces": "rank-af", "ends": ["Most attractive", "Least"] },
+        { "id": "celeb-classic", "type": "rank", "title": "Classic Hollywood: who’s most beautiful?", "media": "celebs", "shape": "face", "ends": ["Most beautiful", "Least"],
+          "items": ["Audrey Hepburn", "Marilyn Monroe", "Grace Kelly", "Sophia Loren", "Elizabeth Taylor", "Ingrid Bergman"] },
+        { "id": "roadtrip", "type": "rank", "title": "Who would you take on a ten-hour road trip?", "faces": "roadtrip", "ends": ["First pick", "Last pick"] }
+      ]
+    },
+    {
+      "id": "arts", "name": "Arts & Entertainment", "icon": "🎬", "color": "#C9A2FF",
+      "intro": "Keep your headphones on. Some questions play song clips.",
+      "questions": [
+        { "id": "songs-a", "type": "rank", "title": "Which song would get you dancing at a wedding?", "clips": true, "ends": ["Most likely", "Least likely"],
+          "items": ["Dancing Queen | ABBA", "Billie Jean | Michael Jackson", "Mr. Brightside | The Killers", "Hey Ya! | OutKast", "September | Earth, Wind & Fire"] },
+        { "id": "movies-a", "type": "rank", "title": "Which movie would you pick for family movie night?", "media": "movies", "shape": "tall", "ends": ["First pick", "Last pick"],
+          "items": ["The Princess Bride", "The Fellowship of the Ring", "Spirited Away", "Mamma Mia!", "The Dark Knight", "Paddington 2"] },
+        { "id": "bands-a", "type": "rank", "title": "One band for the rest of your life", "items": ["The Beatles", "Queen", "ABBA", "Fleetwood Mac", "Coldplay", "Radiohead"] },
+        { "id": "paintings-a", "type": "rank", "title": "Which painting would you hang over your sofa?", "hint": "Assume it’s the original and you can’t sell it.", "media": "paintings", "shape": "square",
+          "items": ["The Starry Night | Van Gogh", "The Great Wave | Hokusai", "Wanderer above the Sea of Fog | Friedrich", "Several Circles | Kandinsky", "Water Lilies | Monet", "The Kiss | Klimt"] },
+        { "id": "books-a", "type": "rank", "kind": "book", "title": "Which would you read first?", "hint": "Judge by the cover and the description. If you've read it, assume you don't remember it.", "media": "books", "ends": ["First pick", "Last pick"],
+          "items": ["Project Hail Mary | Andy Weir. A man wakes up alone on a spaceship and has to save Earth.", "Pride and Prejudice | Jane Austen. Two people get past bad first impressions and fall in love.", "Dune | Frank Herbert. Noble families fight for control of a desert planet.", "Circe | Madeline Miller. The life of the witch from the Odyssey.", "The Hobbit | J.R.R. Tolkien. A hobbit joins a quest to win back treasure from a dragon."] },
+        { "id": "songs-b", "type": "rank", "title": "Which song would you play on a rainy day?", "clips": true, "ends": ["First pick", "Last pick"],
+          "items": ["Hallelujah | Jeff Buckley", "Fast Car | Tracy Chapman", "Here Comes the Sun | The Beatles", "Someone Like You | Adele", "Landslide | Fleetwood Mac"] },
+        { "id": "genres", "type": "rank", "title": "Rank these movie genres", "items": ["Romantic comedy", "Horror", "Sci-fi", "Documentary", "Action", "Animated"] },
+        { "id": "albums", "type": "rank", "title": "Best album cover", "hint": "Only the picture counts, not the music.", "media": "albums",
+          "items": ["The Dark Side of the Moon", "Abbey Road", "Unknown Pleasures", "Rumours", "Currents", "In the Court of the Crimson King"] },
+        { "id": "artists-b", "type": "rank", "title": "Which free concert would you go to?", "hint": "Assume all of them could perform.", "ends": ["First pick", "Last pick"], "items": ["Taylor Swift", "Beyoncé", "Johnny Cash", "David Bowie", "Billie Eilish", "Kendrick Lamar"] },
+        { "id": "movies-b", "type": "rank", "title": "Which movie would you watch on your own?", "media": "movies", "shape": "tall", "ends": ["First pick", "Last pick"],
+          "items": ["Parasite", "La La Land", "Alien", "Pride & Prejudice", "Interstellar", "The Grand Budapest Hotel"] },
+        { "id": "paintings-b", "type": "rank", "title": "Which of these would you hang on your wall?", "media": "paintings", "shape": "square",
+          "items": ["Nighthawks | Hopper", "The Garden of Earthly Delights | Bosch", "Girl with a Pearl Earring | Vermeer", "Broadway Boogie Woogie | Mondrian", "The Persistence of Memory | Dalí", "The Swing | Fragonard"] },
+        { "id": "books-b", "type": "rank", "kind": "book", "title": "Which true story would you read first?", "hint": "Judge by the cover and the description. If you've read it, assume you don't remember it.", "media": "books", "ends": ["First pick", "Last pick"],
+          "items": ["Sapiens | Yuval Noah Harari. A short history of humankind.", "Into Thin Air | Jon Krakauer. A survivor’s account of the 1996 Everest disaster.", "Educated | Tara Westover. A memoir of growing up without school and earning a Cambridge PhD.", "Kitchen Confidential | Anthony Bourdain. A chef’s memoir of working in restaurant kitchens.", "Born a Crime | Trevor Noah. A memoir of growing up in South Africa during and after apartheid."] },
+        { "id": "songs-c", "type": "rank", "title": "Which song would you sing along to in the car?", "clips": true, "ends": ["First pick", "Last pick"],
+          "items": ["Bohemian Rhapsody | Queen", "Toxic | Britney Spears", "Jolene | Dolly Parton", "Lose Yourself | Eminem", "Take On Me | a-ha"] },
+        { "id": "karaoke", "type": "choice", "title": "Which would you sing at karaoke?",
+          "options": ["I Will Survive", "Don’t Stop Believin’", "My Heart Will Go On", "Sweet Caroline", "How Far I'll Go (Moana)", "None of these"] }
+      ]
+    },
+    {
+      "id": "odds", "name": "Odds & Ends", "icon": "🎲", "color": "#FF9BD2",
+      "intro": "A mix of topics.",
+      "questions": [
+        { "id": "cars-dream", "type": "rank", "title": "Which car would you want for free?", "hint": "Assume you can’t sell it.", "media": "cars", "shape": "wide", "items": ["Porsche 911", "Ford Bronco", "VW camper van", "Tesla Model S", "Fiat 500", "Rolls-Royce Phantom"] },
+        { "id": "powers", "type": "rank", "title": "Choose your superpower", "items": ["Flying", "Invisibility", "Pausing time", "Reading minds", "Talking to animals", "Never needing sleep"] },
+        { "id": "old-late", "type": "slider", "title": "Where do you draw the line?",
+          "rows": [
+            { "id": "old", "label": "“Old” starts at", "left": "30", "right": "100", "min": 30, "max": 100, "unit": "years" },
+            { "id": "late", "label": "You’re “late” after", "left": "0", "right": "60", "min": 0, "max": 60, "unit": "minutes" },
+            { "id": "airport", "label": "Get to the airport", "left": "0", "right": "5", "min": 0, "max": 5, "step": 0.25, "unit": "hours early" }
+          ] },
+        { "id": "dogs", "type": "rank", "title": "Which dog would you take home?", "media": "dogs", "items": ["Golden Retriever", "Dachshund", "Shiba Inu", "Greyhound", "Pug", "Bernese Mountain Dog"] },
+        { "id": "blobs", "type": "rapid", "title": "Which shape fits best?", "hint": "Go with your gut.",
+          "options": [{ "id": "round", "label": "", "img": "shapes/round.svg" }, { "id": "spiky", "label": "", "img": "shapes/spiky.svg" }, { "id": "wobbly", "label": "", "img": "shapes/wobbly.svg" }, { "id": "boxy", "label": "", "img": "shapes/boxy.svg" }],
+          "prompts": ["Which one is Bouba?", "Which one is Kiki?", "Which one is called Gary?", "Which one is the villain?", "Which one do you invite to dinner?"] },
+        { "id": "chores", "type": "rank", "title": "Which chore do you mind least?", "ends": ["Mind least", "Mind most"], "items": ["Washing dishes", "Vacuuming", "Folding laundry", "Cleaning the bathroom", "Mowing the lawn", "Taking out the trash"] },
+        { "id": "sandwich", "type": "slider", "title": "How much of a sandwich is it?",
+          "rows": [
+            { "id": "hot-dog", "label": "Hot dog", "left": "Not a sandwich", "right": "Sandwich" }, { "id": "burger", "label": "Burger", "left": "Not a sandwich", "right": "Sandwich" },
+            { "id": "taco", "label": "Taco", "left": "Not a sandwich", "right": "Sandwich" }, { "id": "open-faced", "label": "One slice of bread with toppings", "left": "Not a sandwich", "right": "Sandwich" },
+            { "id": "pop-tart", "label": "Pop-Tart", "left": "Not a sandwich", "right": "Sandwich" }
+          ] },
+        { "id": "pets", "type": "rank", "title": "Which wild animal would you want as a pet?", "hint": "Assume they’re tame.", "items": ["Fox", "Penguin", "Octopus", "Baby elephant", "Owl", "Capybara"] },
+        { "id": "smells", "type": "rank", "title": "Best smell", "items": ["Fresh coffee", "Rain on hot pavement", "Cut grass", "Old books", "Gasoline", "Bread in the oven"] },
+        { "id": "chairs", "type": "rank", "title": "Which chair would you want in your living room?", "media": "chairs", "items": ["Eames Lounge Chair", "Adirondack chair", "Bean bag", "Rocking chair", "Egg chair", "Panton chair"] },
+        { "id": "fonts", "type": "rank", "kind": "font", "title": "Rank these fonts",
+          "items": [
+            { "id": "playfair", "label": "Quick brown fox", "font": "Playfair Display" }, { "id": "comic", "label": "Quick brown fox", "font": "Comic Neue" }, { "id": "lobster", "label": "Quick brown fox", "font": "Lobster" },
+            { "id": "bebas", "label": "Quick brown fox", "font": "Bebas Neue" }, { "id": "mono", "label": "Quick brown fox", "font": "Space Mono" }, { "id": "caveat", "label": "Quick brown fox", "font": "Caveat" }
+          ] },
+        { "id": "few-many", "type": "slider", "title": "Where do you draw the line on these?",
+          "rows": [
+            { "id": "few", "label": "“A few” cookies means", "left": "2", "right": "12", "min": 2, "max": 12, "unit": "cookies" },
+            { "id": "towel", "label": "Wash a bath towel after", "left": "1", "right": "20", "min": 1, "max": 20, "unit": "uses" },
+            { "id": "room", "label": "Perfect room temperature", "left": "58 °F / 14 °C", "right": "82 °F / 28 °C", "min": 58, "max": 82, "unit": "°F" }
+          ] },
+        { "id": "disasters", "type": "rank", "title": "Rank these small annoyances", "ends": ["Most annoying", "Least annoying"], "items": ["Stepping in water with socks on", "Phone at 3%", "Stubbing a toe", "Hair in your food", "A typo in a sent message", "Someone chewing loudly"] },
+        { "id": "cars-daily", "type": "rank", "title": "Which car would you drive every day?", "media": "cars", "shape": "wide", "items": ["Mini Cooper", "Toyota Prius", "Jeep Wrangler", "Volvo V60", "Ford F-150", "Mazda MX-5"] }
+      ]
+    },
+    {
+      "id": "you", "name": "You", "icon": "🪞", "color": "#F3E04F",
+      "intro": "These questions are about you.",
+      "questions": [
+        { "id": "this-or-that", "type": "rapid", "title": "This or that", "hint": "Go with your first answer.",
+          "prompts": [["Mountains", "Beach"], ["Call", "Text"], ["Window seat", "Aisle seat"], ["Cats", "Dogs"], ["Sunrise", "Sunset"], ["Book", "Movie"], ["Too hot", "Too cold"], ["Win small", "Lose big, great story"], ["Big party", "Dinner for four"], ["Shower at night", "Shower in the morning"], ["Know the future", "Change the past"], ["Tea", "Coffee"], ["Save the best for last", "Eat it first"], ["Stairs", "Elevator"], ["Early", "Just in time"], ["Ask for directions", "Work it out"]] },
+        { "id": "tipi-a", "type": "rate", "title": "I see myself as…", "hint": "How well does each pair of words fit you, even if one fits better than the other?", "low": "disagree strongly", "high": "agree strongly",
+          "rows": [{ "id": "e1", "label": "Extraverted, enthusiastic" }, { "id": "a1r", "label": "Critical, quarrelsome" }, { "id": "c1", "label": "Dependable, self-disciplined" }, { "id": "s1r", "label": "Anxious, easily upset" }, { "id": "o1", "label": "Open to new experiences, complex" }] },
+        { "id": "self-a", "type": "slider", "title": "Where are you on these?",
+          "rows": [{ "id": "clock", "left": "Early bird", "right": "Night owl" }, { "id": "plans", "left": "Plan ahead", "right": "Improvise" }, { "id": "tidy", "left": "Tidy", "right": "Messy" }, { "id": "decide", "left": "Decide quickly", "right": "Decide slowly" }] },
+        { "id": "tipi-b", "type": "rate", "title": "I also see myself as…", "low": "disagree strongly", "high": "agree strongly",
+          "rows": [{ "id": "e2r", "label": "Reserved, quiet" }, { "id": "a2", "label": "Sympathetic, warm" }, { "id": "c2r", "label": "Disorganized, careless" }, { "id": "s2", "label": "Calm, emotionally stable" }, { "id": "o2r", "label": "Conventional, uncreative" }] },
+        { "id": "self-b", "type": "slider", "title": "And on these?",
+          "rows": [{ "id": "cry", "left": "Never cry at movies", "right": "Often cry at movies" }, { "id": "risk", "left": "Cautious", "right": "Risk-taking" }, { "id": "nostalgia", "left": "Think about the future", "right": "Think about the past" }, { "id": "attention", "left": "Avoid attention", "right": "Enjoy attention" }] }
+      ]
+    },
+    {
+      "id": "crystal", "name": "Crystal Ball", "icon": "🔮", "color": "#7FDDE6",
+      "intro": "This is the last section. Predict the results.",
+      "questions": [
+        { "id": "twin", "type": "choice", "title": "Whose answers will match yours the most?", "options": "people", "notSelf": true },
+        { "id": "family-skittle", "type": "choice", "title": "Which Skittle will be the family favorite?", "options": ["Red", "Orange", "Yellow", "Green", "Purple"] },
+        { "id": "oddball", "type": "choice", "about": "family", "title": "Whose taste will be the most unusual?", "hint": "You can pick yourself.", "options": "people" },
+        { "id": "my-silliness", "type": "slider", "title": "Where did the family rank you on silliness?", "rows": [{ "id": "place", "left": "1 = the silliest", "right": "9 = the most serious", "min": 1, "max": 9, "unit": "out of 9" }] },
+        { "id": "slowest", "type": "choice", "about": "family", "title": "Who took the longest on this quiz?", "options": "people" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# For analysis/ and scripts/ only. The quiz itself needs just Node.
+matplotlib>=3.9
+numpy>=1.26
+pandas>=2.2
+pillow>=10.4
+scipy>=1.13
