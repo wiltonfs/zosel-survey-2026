@@ -109,7 +109,7 @@ function Quiz({ user }: { user: string }) {
           : welcome.intro.map((t) => <p className="lead" key={t}>{t}</p>)}
         {!p.started && <p className="signoff">{welcome.signoff}</p>}
         {p.started && start}
-        <h2>Before you start</h2>
+        <h2>Good to know</h2>
         <ul>{welcome.tips.map((t) => <li key={t}>{t}</li>)}</ul>
         <h2>Where your answers go</h2>
         <p>{welcome.data}</p>
