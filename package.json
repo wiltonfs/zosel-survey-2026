@@ -14,8 +14,12 @@
     "csv": "node server/server.mjs --csv",
     "import": "node server/server.mjs --import",
     "start": "npm run build && node server/server.mjs",
-    "test": "node --test tests/server.test.mjs tests/sheet.test.mjs tests/analysis.test.mjs && node tests/e2e.mjs",
-    "results": "python analysis/analyze.py"
+    "test": "node --test tests/server.test.mjs tests/sheet.test.mjs tests/analysis.test.mjs && node tests/deck.mjs tests/out/fake_results/results.json && node tests/site.mjs && node tests/e2e.mjs",
+    "results": "python analysis/analyze.py",
+    "publish-results": "npm run results && node scripts/publish.mjs",
+    "build-site": "npm run check && tsc --noEmit && vite build --config vite.site.config.ts",
+    "site": "npm run build-site && vite preview --config vite.site.config.ts",
+    "show": "npm run results && vite --config vite.results.config.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

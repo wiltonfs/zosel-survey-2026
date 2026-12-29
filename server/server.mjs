@@ -77,7 +77,9 @@ async function saveSubmission(b, received = new Date(), tag = ++n) {
   for (const [qid, a] of Object.entries(b.answers)) {
     if (!questions.has(qid)) continue
     // Newest change wins, so an older phone or a late retry never undoes newer answers.
-    if (!rec.answers[qid] || a.at >= rec.answers[qid].at) rec.answers[qid] = a
+    // A skip never replaces a real answer: a phone that lost its progress sends skips for questions answered before.
+    const old = rec.answers[qid]
+    if (!old || (!a.skipped === !old.skipped ? a.at >= old.at : !a.skipped)) rec.answers[qid] = a
   }
   if (b.status === 'complete') { rec.status = 'complete'; rec.completedAt = received.getTime() }
   rec.device = String(b.device ?? '').slice(0, 300)

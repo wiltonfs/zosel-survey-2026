@@ -1,4 +1,4 @@
-# Builds the quiz and puts it on GitHub Pages. Start it from the Actions tab. Setup steps are in README.md.
+# Builds the results site and puts it on GitHub Pages. The answers in it are encrypted. Start it from the Actions tab. Setup steps are in README.md.
 name: Deploy to GitHub Pages
 on: workflow_dispatch
 
@@ -15,25 +15,19 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
-    env:
-      VITE_ANSWERS_URL: ${{ vars.ANSWERS_URL }}
     steps:
-      - name: Check that answers have somewhere to go
-        run: |
-          case "$VITE_ANSWERS_URL" in
-            https://script.google.com/*/exec) ;;
-            *) echo "::error::Set the repository variable ANSWERS_URL to the Google Apps Script web app URL (it ends in /exec). See README.md."; exit 1 ;;
-          esac
       - uses: actions/checkout@v7
+      - name: Check that the results are there
+        run: test -s public/results.bin || { echo "::error::public/results.bin is missing. Run npm run publish-results and commit it. See README.md."; exit 1; }
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build-site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: dist-site
       - id: deploy
         uses: actions/deploy-pages@v5

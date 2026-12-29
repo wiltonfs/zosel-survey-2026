@@ -65,7 +65,7 @@ export function GradientSlider({ q, value, onChange, user }: QProps<GradientQ>) 
   )
 }
 
-function Food({ mode, color }: { mode: 'toast' | 'banana'; color?: string }) {
+export function Food({ mode, color }: { mode: 'toast' | 'banana'; color?: string }) {
   const c = color ?? '#fff'
   const line = { stroke: '#1B1B2F', strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
   return (

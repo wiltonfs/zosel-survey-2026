@@ -3,3 +3,4 @@
 *.webp binary
 *.mp3 binary
 *.wav binary
+*.bin binary

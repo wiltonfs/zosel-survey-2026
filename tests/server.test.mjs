@@ -32,6 +32,16 @@ test('skips, maps and odd characters come through', async () => {
   assert.deepEqual(family().filter((r) => r.question === 'map-days').map((r) => [r.item, r.value]), [['seth.x', '10'], ['seth.y', '90']])
   await post(sub('felix', { twin: a('andy', 70) }))
 })
+test('a skip never replaces a real answer, whichever comes first', async () => {
+  const skip = (at) => ({ skipped: true, at, ms: 5 })
+  const value = () => taste().find((r) => r.user === 'seth' && r.question === 'karaoke').value
+  await post(sub('seth', { karaoke: a('sweet-caroline', 100) }))
+  await post(sub('seth', { karaoke: skip(200) }))
+  assert.equal(value(), 'sweet-caroline')
+  await post(sub('renea', { spice: skip(200) }))
+  await post(sub('renea', { spice: a({ heat: 5 }, 100) }))
+  assert.equal(taste().find((r) => r.user === 'renea' && r.question === 'spice').value, '5')
+})
 test('bad requests are refused', async () => {
   for (const b of ['nope', {}, sub('stranger', {}), sub('andy', []), sub('andy', { karaoke: { v: 'x' } }), sub('andy', {}, 'done')]) assert.equal((await post(b)).status, 400)
   assert.equal((await post('x'.repeat(2_100_000)).catch(() => ({ status: 413 }))).status, 413)
